@@ -8,41 +8,6 @@ Terraform and Packer lab demonstrating private AWS Systems Manager (SSM) Session
 
 ![Multi-Region Hub-and-Spoke Architecture](docs/architecture.png)
 
-> **Excalidraw Diagram:** [View detailed architecture in Excalidraw](https://link.excalidraw.com/your-excalidraw-link)
-
-```mermaid
-flowchart TB
-  subgraph SG["Singapore (ap-southeast-1) — Main Region"]
-    SGH["sin-hub-vpc (10.10.0.0/16)<br/>SSM x3 + S3 Interface Endpoints (Multi-AZ)"]
-    SGS1["sin-spoke1-vpc (10.11.0.0/16)"]
-    SGS2["sin-spoke2-vpc (10.12.0.0/16)"]
-    S3B[("S3 Bucket<br/>hellocloud.txt")]
-  end
-  subgraph JP["Tokyo (ap-northeast-1)"]
-    JPH["jp-hub-vpc (10.20.0.0/16)<br/>SSM x3 Interface Endpoints (Multi-AZ)"]
-    JPS1["jp-spoke1-vpc (10.21.0.0/16)"]
-    JPS2["jp-spoke2-vpc (10.22.0.0/16)"]
-  end
-  subgraph IE["Ireland (eu-west-1)"]
-    IEH["ie-hub-vpc (10.30.0.0/16)<br/>SSM x3 Interface Endpoints (Multi-AZ)"]
-    IES1["ie-spoke1-vpc (10.31.0.0/16)"]
-    IES2["ie-spoke2-vpc (10.32.0.0/16)"]
-  end
-
-  SGS1 --- SGH
-  SGS2 --- SGH
-  JPS1 --- JPH
-  JPS2 --- JPH
-  IES1 --- IEH
-  IES2 --- IEH
-
-  JPS1 -. "Cross-region peering (S3 only)" .- SGH
-  JPS2 -.- SGH
-  IES1 -.- SGH
-  IES2 -.- SGH
-  SGH --> S3B
-```
-
 ### Key Design Decisions
 
 1. **Why SSM Endpoints Must Be Regional (Stage 1 vs Stage 2):**
